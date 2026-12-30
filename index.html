@@ -1,42 +1,790 @@
-<!doctype html>
-<html lang="es">
+<!DOCTYPE html>
+<html lang="es" class="dark">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Tienda — Inicio</title>
-  <link rel="stylesheet" href="estilos.css" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Noir // Archive — Archive Drop 01</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            pitch: '#000000',
+            surface: '#0a0a0a',
+            hairline: '#262626',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+      background-color: #000000;
+      color: #ffffff;
+    }
+    body {
+      background-color: #000000;
+      color: #ffffff;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    .editorial-italic {
+      font-style: italic;
+      font-weight: 500;
+      letter-spacing: -0.03em;
+    }
+    .drawer-anim {
+      transition: transform 0.22s ease, opacity 0.18s ease;
+    }
+  </style>
 </head>
-<body>
-  <header class="topbar">
-    <strong>NOIR // ARCHIVE</strong>
-    <nav class="nav">
-      <a class="active" href="index.html">Catálogo</a>
-      <a href="carrito.html">Carrito (<span data-cart-count>0</span>)</a>
-    </nav>
+<body class="min-h-screen flex flex-col bg-black text-white selection:bg-white selection:text-black">
+  <!-- Cabecera minimalista estilo Fourthwall / Adrity 35 -->
+  <header class="sticky top-0 z-40 bg-black/95 backdrop-blur border-b border-white/10">
+    <div class="max-w-[1440px] mx-auto px-5 sm:px-8 h-16 grid grid-cols-2 md:grid-cols-3 items-center gap-4">
+      <!-- Izquierda: Marca -->
+      <a href="#top" class="text-sm sm:text-base font-bold tracking-tight text-white justify-self-start">
+        Noir // Archive
+      </a>
+
+      <!-- Centro: Navegación -->
+      <nav class="hidden md:flex items-center justify-center gap-7 text-xs tracking-wide text-neutral-300">
+        <a href="#top" class="hover:text-white transition">Home</a>
+        <a href="#archive" class="hover:text-white transition">Archive</a>
+        <button type="button" data-legal="aviso" class="legal-trigger hover:text-white transition">Legal</button>
+      </nav>
+
+      <!-- Derecha: Redes, Divisa y Carrito -->
+      <div class="flex items-center justify-end gap-3 sm:gap-4 text-xs text-neutral-200">
+        <a
+          href="#archive"
+          aria-label="Instagram"
+          class="hidden sm:inline-flex items-center justify-center w-6 h-6 text-neutral-300 hover:text-white transition"
+        >
+          <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3Z" />
+          </svg>
+        </a>
+        <a
+          href="#archive"
+          aria-label="TikTok"
+          class="hidden sm:inline-flex items-center justify-center w-6 h-6 text-neutral-300 hover:text-white transition"
+        >
+          <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48Z" />
+          </svg>
+        </a>
+
+        <label for="currency-select" class="sr-only">Moneda</label>
+        <select
+          id="currency-select"
+          class="bg-black border border-white/25 px-2 py-1 text-[11px] text-white focus:outline-none focus:border-white cursor-pointer"
+        >
+          <option value="EUR" selected>EUR</option>
+        </select>
+
+        <button
+          type="button"
+          id="open-cart-btn"
+          class="inline-flex items-center gap-1.5 border border-white/30 px-2.5 py-1 text-[11px] font-medium text-white hover:bg-white hover:text-black transition"
+        >
+          <span>Bag</span>
+          <span id="cart-count" class="tabular-nums">0</span>
+        </button>
+      </div>
+    </div>
   </header>
 
-  <main class="container">
-    <div id="grid-catalogo" class="grid"></div>
+  <!-- Hero centrado con contraste editorial -->
+  <section id="top" class="pt-16 pb-14 sm:pt-24 sm:pb-20 px-4 text-center">
+    <div class="max-w-3xl mx-auto space-y-6">
+      <h1 class="text-4xl sm:text-6xl font-bold tracking-tight leading-[1.05] text-white">
+        Bold new <span class="editorial-italic">looks</span>
+        <span class="block text-sm sm:text-base font-normal tracking-[0.22em] uppercase text-neutral-400 mt-3">
+          Archive drop 01
+        </span>
+      </h1>
+
+      <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+        <a
+          href="#archive"
+          class="px-5 py-2.5 border border-white bg-white text-black text-xs font-medium tracking-wide hover:bg-neutral-200 transition"
+        >
+          Shop now
+        </a>
+        <button
+          type="button"
+          id="open-member-btn"
+          class="px-5 py-2.5 border border-white bg-transparent text-white text-xs font-medium tracking-wide hover:bg-white hover:text-black transition"
+        >
+          Become a member
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cuadrícula limpia de 4 columnas sin bordes -->
+  <main id="archive" class="flex-1 w-full max-w-[1440px] mx-auto px-5 sm:px-8 pb-20">
+    <div id="catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-12"></div>
+
+    <!-- Barra discreta de estado y acceso directo a checkout -->
+    <div class="mt-16 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-neutral-400">
+      <div id="status-message" class="min-h-[1.25rem]">
+        Carrito sincronizado en <code class="text-neutral-200">noir_archive_cart</code> para <code class="text-neutral-200">pago.html</code>.
+      </div>
+      <div class="flex flex-wrap items-center gap-3">
+        <a
+          href="pago.html"
+          class="px-4 py-2 border border-white/30 text-white hover:border-white transition"
+        >
+          Ir a pago.html
+        </a>
+        <button
+          type="button"
+          id="inline-checkout-btn"
+          class="px-4 py-2 border border-white bg-white text-black font-medium hover:bg-neutral-200 transition disabled:opacity-40"
+        >
+          Checkout Stripe
+        </button>
+      </div>
+    </div>
   </main>
 
-  <script src="tienda.js"></script>
-  <script>
-    const grid = document.getElementById("grid-catalogo");
-    grid.innerHTML = CATALOGO.map((p) => `
-      <article class="card">
-        <div class="flip-box" onclick="toggleFlip(this)">
-          <div class="flip-inner">
-            <div class="flip-face"><img src="${p.frente}" alt="${p.nombre} frente" /></div>
-            <div class="flip-face flip-back"><img src="${p.dorso}" alt="${p.nombre} dorso" /></div>
+  <!-- Footer minimalista con enlaces legales en español -->
+  <footer class="border-t border-white/15 bg-black text-xs text-neutral-400">
+    <div class="max-w-[1440px] mx-auto px-5 sm:px-8 py-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div class="flex flex-wrap items-center gap-3">
+        <span class="text-white font-medium">Noir // Archive</span>
+        <span>·</span>
+        <span>España (EUR)</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-5">
+        <button type="button" data-legal="aviso" class="legal-trigger hover:text-white transition">Aviso Legal</button>
+        <button type="button" data-legal="privacidad" class="legal-trigger hover:text-white transition">Privacidad</button>
+        <button type="button" data-legal="desistimiento" class="legal-trigger hover:text-white transition">Desistimiento</button>
+        <a href="pago.html" class="hover:text-white transition">pago.html</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal de vista rápida con selector de talla S/M/L/XL -->
+  <div id="qv-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 p-4">
+    <div class="w-full max-w-2xl bg-black border border-white/25 grid grid-cols-1 md:grid-cols-2">
+      <div id="qv-media" class="aspect-square bg-black border-b md:border-b-0 md:border-r border-white/15 flex items-center justify-center p-4"></div>
+      <div class="p-6 flex flex-col justify-between gap-6">
+        <div class="space-y-3">
+          <div class="flex items-start justify-between gap-3">
+            <h2 id="qv-title" class="text-sm font-semibold uppercase tracking-wider text-white"></h2>
+            <button type="button" id="qv-close" class="text-xs text-neutral-400 hover:text-white px-1.5 py-0.5 border border-white/20">
+              ESC
+            </button>
           </div>
+          <p id="qv-price" class="text-sm text-neutral-200 tabular-nums"></p>
+          <p id="qv-desc" class="text-xs text-neutral-400 leading-relaxed"></p>
         </div>
-        <div>
-          <div>${p.nombre}</div>
-          <small style="color:var(--muted)">${fmtEUR(p.precioEstimado)} (estimado)</small>
+
+        <div class="space-y-4">
+          <div>
+            <p class="text-[11px] uppercase tracking-wider text-neutral-400 mb-2">Talla</p>
+            <div id="qv-sizes" class="grid grid-cols-4 gap-2"></div>
+          </div>
+          <button
+            type="button"
+            id="qv-add"
+            class="w-full py-2.5 border border-white bg-white text-black text-xs font-semibold uppercase tracking-wider hover:bg-neutral-200 transition"
+          >
+            Añadir al carrito
+          </button>
         </div>
-        <a class="btn btn-ghost" href="producto.html?id=${encodeURIComponent(p.id)}">Ver prenda</a>
-      </article>
-    `).join("");
+      </div>
+    </div>
+  </div>
+
+  <!-- Cajón lateral persistente de carrito -->
+  <div id="cart-backdrop" class="fixed inset-0 z-50 bg-black/75 opacity-0 pointer-events-none drawer-anim"></div>
+  <aside
+    id="cart-drawer"
+    class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-black border-l border-white/20 translate-x-full drawer-anim flex flex-col"
+  >
+    <div class="px-6 py-4 border-b border-white/15 flex items-center justify-between">
+      <h2 class="text-xs font-semibold uppercase tracking-widest text-white">Bag</h2>
+      <button type="button" id="close-cart-btn" class="text-xs text-neutral-400 hover:text-white px-2 py-1 border border-white/20">
+        Cerrar
+      </button>
+    </div>
+
+    <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
+
+    <div id="cart-feedback" class="hidden mx-6 mb-3 border border-white/25 bg-neutral-950 px-3.5 py-2.5 text-xs text-neutral-200"></div>
+
+    <div class="p-6 border-t border-white/15 space-y-3 bg-black">
+      <div class="flex items-center justify-between text-xs">
+        <span class="uppercase tracking-wider text-neutral-400">Subtotal</span>
+        <span id="cart-subtotal" class="text-sm font-semibold text-white tabular-nums">0,00 €</span>
+      </div>
+      <button
+        type="button"
+        id="drawer-checkout-btn"
+        class="w-full py-3 border border-white bg-white text-black text-xs font-semibold uppercase tracking-wider hover:bg-neutral-200 transition disabled:opacity-40"
+      >
+        Ir a pasarela segura
+      </button>
+      <a
+        href="pago.html"
+        class="block w-full text-center py-2.5 border border-white/30 text-xs text-white hover:border-white transition"
+      >
+        Ir a pago.html
+      </a>
+    </div>
+  </aside>
+
+  <!-- Modal Become a member -->
+  <div id="member-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 p-4">
+    <div class="w-full max-w-md bg-black border border-white/25 p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-sm font-semibold uppercase tracking-wider text-white">Become a member</h2>
+        <button type="button" id="close-member-btn" class="text-xs text-neutral-400 hover:text-white px-2 py-0.5 border border-white/20">
+          X
+        </button>
+      </div>
+      <p class="text-xs text-neutral-400 leading-relaxed">
+        Acceso anticipado a los drops de Noir // Archive y avisos de reposición en España.
+      </p>
+      <form id="member-form" class="space-y-3">
+        <input
+          id="member-email"
+          type="email"
+          required
+          placeholder="tu@correo.es"
+          class="w-full bg-black border border-white/25 px-3 py-2 text-xs text-white placeholder:text-neutral-600 focus:outline-none focus:border-white"
+        />
+        <button
+          type="submit"
+          class="w-full py-2.5 border border-white bg-white text-black text-xs font-semibold uppercase tracking-wider hover:bg-neutral-200 transition"
+        >
+          Unirse al archivo
+        </button>
+      </form>
+      <div id="member-status" class="hidden text-xs text-neutral-200 border border-white/20 px-3 py-2"></div>
+    </div>
+  </div>
+
+  <!-- Modal de simulación Stripe Test (4242) y agradecimiento -->
+  <div id="sim-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 p-4">
+    <div class="w-full max-w-md bg-black border border-white/25 p-6 space-y-4 text-xs">
+      <div class="flex items-center justify-between border-b border-white/15 pb-3">
+        <span class="font-semibold uppercase tracking-wider text-white">Stripe Test Mode · Card 4242</span>
+        <button type="button" id="close-sim-btn" class="text-neutral-400 hover:text-white px-2 py-0.5 border border-white/20">
+          X
+        </button>
+      </div>
+      <div id="sim-body" class="space-y-1.5 text-neutral-300 leading-relaxed"></div>
+      <div class="flex gap-2 pt-2">
+        <a
+          href="gracias.html"
+          class="flex-1 text-center py-2.5 border border-white bg-white text-black font-semibold uppercase tracking-wider hover:bg-neutral-200 transition"
+        >
+          Ver gracias.html
+        </a>
+        <button
+          type="button"
+          id="ok-sim-btn"
+          class="px-4 py-2.5 border border-white/30 text-white uppercase tracking-wider hover:border-white transition"
+        >
+          Cerrar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal legal español -->
+  <div id="legal-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 p-4">
+    <div class="w-full max-w-lg bg-black border border-white/25 p-6 space-y-4">
+      <div class="flex items-center justify-between border-b border-white/15 pb-3">
+        <h2 id="legal-title" class="text-xs font-semibold uppercase tracking-widest text-white"></h2>
+        <button type="button" id="close-legal-btn" class="text-xs text-neutral-400 hover:text-white px-2 py-0.5 border border-white/20">
+          X
+        </button>
+      </div>
+      <p id="legal-body" class="text-xs text-neutral-300 leading-relaxed"></p>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const PRIMARY_KEY = 'noir_archive_cart';
+      const MIRROR_KEYS = ['noir_archive_cart', 'cart', 'noir_cart'];
+      const SIZES = ['S', 'M', 'L', 'XL'];
+
+      const PRODUCTS = [
+        {
+          id: 'tee-01',
+          title: 'OVERSIZED ARCHIVE TEE',
+          price: 58,
+          img: 'img/oversized-tee.png',
+          desc: 'Camiseta boxy de algodón pesado con gráfico frontal de archivo en tinta blanca.',
+          kind: 'tee',
+        },
+        {
+          id: 'sneaker-02',
+          title: 'ARCHIVE HIGH SNEAKERS',
+          price: 165,
+          img: 'img/archive-sneakers.png',
+          desc: 'Zapatilla alta en lona negra y blanca con emblema lateral de la casa.',
+          kind: 'sneaker',
+        },
+        {
+          id: 'bag-conejo-03',
+          title: 'CONEJO DRAW-STRING BAG',
+          price: 39,
+          img: 'img/conejo-bag.png',
+          desc: 'Bolsa mochila con cordón en tejido blanco de alto contraste e ilustración de archivo.',
+          kind: 'conejo',
+        },
+        {
+          id: 'bag-mask-04',
+          title: 'MASK DRAW-STRING BAG',
+          price: 39,
+          img: 'img/mask-bag.png',
+          desc: 'Bolsa mochila con cordón y estampado frontal de máscara numerada.',
+          kind: 'mask',
+        },
+      ];
+
+      const LEGAL_INFO = {
+        aviso: {
+          title: 'Aviso Legal (LSSI-CE · España)',
+          body: 'Noir // Archive (entorno de pruebas). Antes de activar cobros reales en Stripe, publica los datos identificativos del titular, NIF/CIF, domicilio fiscal y correo de contacto.',
+        },
+        privacidad: {
+          title: 'Política de Privacidad (RGPD)',
+          body: 'Tu cesta se conserva localmente en el navegador bajo noir_archive_cart y claves espejo para mantener el contenido entre index.html, pago.html y gracias.html. Los pagos se procesan mediante Stripe.',
+        },
+        desistimiento: {
+          title: 'Desistimiento y Devoluciones (UE)',
+          body: 'Dispones de 14 días naturales desde la recepción para solicitar desistimiento conforme a la normativa vigente en España/UE, con la prenda sin usar y con etiquetas originales.',
+        },
+      };
+
+      const state = {
+        cart: readInitialCart(),
+        selectedSizes: Object.fromEntries(PRODUCTS.map((p) => [p.id, 'L'])),
+        qvProductId: PRODUCTS[0].id,
+      };
+
+      function readInitialCart() {
+        for (const key of MIRROR_KEYS) {
+          try {
+            const raw = localStorage.getItem(key);
+            if (!raw) continue;
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.length > 0) {
+              return parsed;
+            }
+          } catch {
+            // Continuar con la siguiente clave
+          }
+        }
+        return [];
+      }
+
+      function syncCartStorage() {
+        const serialized = JSON.stringify(state.cart);
+        for (const key of MIRROR_KEYS) {
+          try {
+            localStorage.setItem(key, serialized);
+          } catch {
+            // Ignorar restricciones de almacenamiento
+          }
+        }
+      }
+
+      function formatEur(amount) {
+        return new Intl.NumberFormat('es-ES', {
+          style: 'currency',
+          currency: 'EUR',
+        }).format(amount);
+      }
+
+      function renderGarmentSvg(kind, title) {
+        if (kind === 'tee') {
+          return `
+            <svg viewBox="0 0 400 400" class="w-full h-full object-contain" role="img" aria-label="${title}">
+              <rect width="400" height="400" fill="#000000" />
+              <path d="M128 84 L168 68 Q200 94 232 68 L272 84 L334 142 L292 184 L264 156 L264 338 L136 338 L136 156 L108 184 L66 142 Z" fill="#0b0b0b" stroke="#ffffff" stroke-width="2.2" />
+              <rect x="164" y="158" width="72" height="86" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="4 4" />
+              <text x="200" y="206" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="16" font-weight="700" letter-spacing="4">01</text>
+            </svg>
+          `;
+        }
+        if (kind === 'sneaker') {
+          return `
+            <svg viewBox="0 0 400 400" class="w-full h-full object-contain" role="img" aria-label="${title}">
+              <rect width="400" height="400" fill="#000000" />
+              <path d="M62 270 L338 270 L338 298 L62 298 Z" fill="#ffffff" />
+              <path d="M74 270 L118 118 L178 128 L194 202 L276 226 L332 238 L332 270 Z" fill="#0b0b0b" stroke="#ffffff" stroke-width="2.2" />
+              <path d="M150 142 L212 208" stroke="#ffffff" stroke-width="3" />
+              <circle cx="286" cy="246" r="24" fill="#ffffff" />
+              <text x="286" y="251" text-anchor="middle" fill="#000000" font-family="Inter, sans-serif" font-size="14" font-weight="800">35</text>
+            </svg>
+          `;
+        }
+        if (kind === 'conejo') {
+          return `
+            <svg viewBox="0 0 400 400" class="w-full h-full object-contain" role="img" aria-label="${title}">
+              <rect width="400" height="400" fill="#000000" />
+              <path d="M116 54 L116 116 M284 54 L284 116" stroke="#ffffff" stroke-width="3" />
+              <rect x="98" y="106" width="204" height="238" fill="#f5f5f5" />
+              <ellipse cx="174" cy="144" rx="14" ry="34" fill="#000000" />
+              <ellipse cx="226" cy="144" rx="14" ry="34" fill="#000000" />
+              <circle cx="200" cy="222" r="46" fill="#000000" />
+              <text x="200" y="230" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="22" font-weight="800">35</text>
+            </svg>
+          `;
+        }
+        return `
+          <svg viewBox="0 0 400 400" class="w-full h-full object-contain" role="img" aria-label="${title}">
+            <rect width="400" height="400" fill="#000000" />
+            <path d="M116 54 L116 116 M284 54 L284 116" stroke="#ffffff" stroke-width="3" />
+            <rect x="98" y="106" width="204" height="238" fill="#f5f5f5" />
+            <path d="M200 144 L250 184 L236 286 L164 286 L150 184 Z" fill="#000000" />
+            <circle cx="182" cy="212" r="8" fill="#f5f5f5" />
+            <circle cx="218" cy="212" r="8" fill="#f5f5f5" />
+            <text x="200" y="256" text-anchor="middle" fill="#f5f5f5" font-family="Inter, sans-serif" font-size="16" font-weight="800">35</text>
+          </svg>
+        `;
+      }
+
+      window.__noirGarmentSvg = (kind, title) => renderGarmentSvg(kind, title);
+
+      function renderGrid() {
+        const grid = document.getElementById('catalog-grid');
+        grid.innerHTML = PRODUCTS.map((item) => {
+          const fallback = renderGarmentSvg(item.kind, item.title);
+          return `
+            <article class="group flex flex-col">
+              <button
+                type="button"
+                data-qv="${item.id}"
+                class="qv-btn relative aspect-square w-full bg-black overflow-hidden flex items-center justify-center focus:outline-none"
+              >
+                <img
+                  src="${item.img}"
+                  alt="${item.title}"
+                  class="w-full h-full object-contain transition duration-300 group-hover:scale-[1.03]"
+                  onerror="this.outerHTML = window.__noirGarmentSvg('${item.kind}', '${item.title.replace(/'/g, '')}');"
+                />
+              </button>
+              <div class="pt-4 text-center space-y-1">
+                <button
+                  type="button"
+                  data-qv="${item.id}"
+                  class="qv-btn block mx-auto text-[11px] font-medium uppercase tracking-[0.14em] text-white hover:text-neutral-300 transition"
+                >
+                  ${item.title}
+                </button>
+                <p class="text-[11px] text-neutral-400 tabular-nums">${formatEur(item.price)}</p>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      function addToCart(productId, size) {
+        const prod = PRODUCTS.find((p) => p.id === productId);
+        if (!prod) return;
+        const chosenSize = size || state.selectedSizes[productId] || 'L';
+        const existing = state.cart.find((entry) => entry.id === productId && entry.size === chosenSize);
+        if (existing) {
+          existing.qty += 1;
+        } else {
+          state.cart.push({
+            id: prod.id,
+            title: prod.title,
+            size: chosenSize,
+            price: prod.price,
+            qty: 1,
+          });
+        }
+        syncCartStorage();
+        renderCart();
+        openCartDrawer();
+      }
+
+      function updateQty(index, delta) {
+        const item = state.cart[index];
+        if (!item) return;
+        item.qty += delta;
+        if (item.qty <= 0) state.cart.splice(index, 1);
+        syncCartStorage();
+        renderCart();
+      }
+
+      function getSubtotal() {
+        return state.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      }
+
+      function renderCart() {
+        const count = state.cart.reduce((sum, item) => sum + item.qty, 0);
+        const subtotal = getSubtotal();
+
+        document.getElementById('cart-count').textContent = String(count);
+        document.getElementById('cart-subtotal').textContent = formatEur(subtotal);
+
+        const isEmpty = state.cart.length === 0;
+        document.getElementById('drawer-checkout-btn').disabled = isEmpty;
+        document.getElementById('inline-checkout-btn').disabled = isEmpty;
+
+        const container = document.getElementById('cart-items');
+        if (isEmpty) {
+          container.innerHTML = `
+            <div class="border border-white/15 p-6 text-center text-xs text-neutral-400">
+              Tu bolsa está vacía. Selecciona una prenda del archivo.
+            </div>
+          `;
+          return;
+        }
+
+        container.innerHTML = state.cart.map((item, idx) => `
+          <div class="border border-white/15 p-4 space-y-3 text-xs">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <p class="font-medium uppercase tracking-wider text-white">${item.title}</p>
+                <p class="text-[11px] text-neutral-400 mt-0.5">Talla ${item.size}</p>
+              </div>
+              <button type="button" data-remove="${idx}" class="text-neutral-400 hover:text-white">
+                Quitar
+              </button>
+            </div>
+            <div class="flex items-center justify-between">
+              <div class="inline-flex border border-white/25">
+                <button type="button" data-qty="${idx}" data-delta="-1" class="px-2.5 py-1 hover:bg-white hover:text-black transition">-</button>
+                <span class="px-3 py-1 tabular-nums">${item.qty}</span>
+                <button type="button" data-qty="${idx}" data-delta="1" class="px-2.5 py-1 hover:bg-white hover:text-black transition">+</button>
+              </div>
+              <span class="text-white tabular-nums">${formatEur(item.price * item.qty)}</span>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      function setStatus(message) {
+        document.getElementById('status-message').textContent = message;
+        const feedback = document.getElementById('cart-feedback');
+        feedback.textContent = message;
+        feedback.classList.remove('hidden');
+      }
+
+      function openSimulation(reason) {
+        const subtotal = getSubtotal();
+        const ref = 'TEST-4242-' + Math.random().toString(36).slice(2, 7).toUpperCase();
+        try {
+          localStorage.setItem(
+            'noir_last_order',
+            JSON.stringify({ ref, currency: 'EUR', total: subtotal, items: state.cart, reason })
+          );
+        } catch {
+          // Ignorar
+        }
+        document.getElementById('sim-body').innerHTML = `
+          <div>Referencia: <span class="text-white">${ref}</span></div>
+          <div>Tarjeta de prueba: <span class="text-white">4242 · 4242 · 4242 · 4242</span></div>
+          <div>Importe: <span class="text-white tabular-nums">${formatEur(subtotal)}</span></div>
+          <div>Estado: <span class="text-white">Simulación local (${reason})</span></div>
+        `;
+        const modal = document.getElementById('sim-modal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      async function handleCheckout() {
+        syncCartStorage();
+        if (state.cart.length === 0) {
+          setStatus('Añade al menos una prenda antes de iniciar el checkout.');
+          openCartDrawer();
+          return;
+        }
+
+        setStatus('Conectando con /api/crear-sesion...');
+        try {
+          const response = await fetch('/api/crear-sesion', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              currency: 'EUR',
+              items: state.cart,
+              successUrl: `${window.location.origin}/gracias.html`,
+              cancelUrl: `${window.location.origin}/pago.html`,
+            }),
+          });
+          if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+          }
+          const data = await response.json();
+          if (data && typeof data.url === 'string' && data.url.length > 0) {
+            window.location.href = data.url;
+            return;
+          }
+          throw new Error('Respuesta sin URL de Stripe');
+        } catch (err) {
+          const reason = err && err.message ? err.message : 'endpoint no disponible';
+          setStatus(`Sin conexión a /api/crear-sesion (${reason}). Abriendo modo prueba 4242.`);
+          openSimulation(reason);
+        }
+      }
+
+      function openCartDrawer() {
+        document.getElementById('cart-backdrop').classList.remove('opacity-0', 'pointer-events-none');
+        document.getElementById('cart-drawer').classList.remove('translate-x-full');
+      }
+
+      function closeCartDrawer() {
+        document.getElementById('cart-backdrop').classList.add('opacity-0', 'pointer-events-none');
+        document.getElementById('cart-drawer').classList.add('translate-x-full');
+      }
+
+      function openQuickView(id) {
+        const prod = PRODUCTS.find((p) => p.id === id);
+        if (!prod) return;
+        state.qvProductId = id;
+        const activeSize = state.selectedSizes[id] || 'L';
+
+        document.getElementById('qv-media').innerHTML = renderGarmentSvg(prod.kind, prod.title);
+        document.getElementById('qv-title').textContent = prod.title;
+        document.getElementById('qv-price').textContent = formatEur(prod.price);
+        document.getElementById('qv-desc').textContent = prod.desc;
+        document.getElementById('qv-sizes').innerHTML = SIZES.map((sz) => `
+          <button
+            type="button"
+            data-size="${sz}"
+            class="qv-size py-2 text-xs border transition ${
+              activeSize === sz
+                ? 'border-white bg-white text-black font-semibold'
+                : 'border-white/25 bg-black text-neutral-300 hover:border-white'
+            }"
+          >
+            ${sz}
+          </button>
+        `).join('');
+
+        const modal = document.getElementById('qv-modal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function closeQuickView() {
+        const modal = document.getElementById('qv-modal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      document.addEventListener('click', (event) => {
+        const qvTrigger = event.target.closest('.qv-btn');
+        if (qvTrigger) {
+          openQuickView(qvTrigger.dataset.qv);
+          return;
+        }
+        const sizeBtn = event.target.closest('.qv-size');
+        if (sizeBtn) {
+          state.selectedSizes[state.qvProductId] = sizeBtn.dataset.size;
+          openQuickView(state.qvProductId);
+          return;
+        }
+        const qtyBtn = event.target.closest('[data-qty]');
+        if (qtyBtn) {
+          updateQty(Number(qtyBtn.dataset.qty), Number(qtyBtn.dataset.delta));
+          return;
+        }
+        const removeBtn = event.target.closest('[data-remove]');
+        if (removeBtn) {
+          state.cart.splice(Number(removeBtn.dataset.remove), 1);
+          syncCartStorage();
+          renderCart();
+          return;
+        }
+        const legalBtn = event.target.closest('.legal-trigger');
+        if (legalBtn) {
+          const doc = LEGAL_INFO[legalBtn.dataset.legal];
+          if (doc) {
+            document.getElementById('legal-title').textContent = doc.title;
+            document.getElementById('legal-body').textContent = doc.body;
+            const modal = document.getElementById('legal-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+          }
+        }
+      });
+
+      document.getElementById('open-cart-btn').addEventListener('click', openCartDrawer);
+      document.getElementById('close-cart-btn').addEventListener('click', closeCartDrawer);
+      document.getElementById('cart-backdrop').addEventListener('click', closeCartDrawer);
+
+      document.getElementById('qv-close').addEventListener('click', closeQuickView);
+      document.getElementById('qv-add').addEventListener('click', () => {
+        addToCart(state.qvProductId, state.selectedSizes[state.qvProductId]);
+        closeQuickView();
+      });
+
+      document.getElementById('drawer-checkout-btn').addEventListener('click', handleCheckout);
+      document.getElementById('inline-checkout-btn').addEventListener('click', handleCheckout);
+
+      const memberModal = document.getElementById('member-modal');
+      document.getElementById('open-member-btn').addEventListener('click', () => {
+        memberModal.classList.remove('hidden');
+        memberModal.classList.add('flex');
+      });
+      document.getElementById('close-member-btn').addEventListener('click', () => {
+        memberModal.classList.add('hidden');
+        memberModal.classList.remove('flex');
+      });
+      document.getElementById('member-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('member-email').value.trim();
+        const box = document.getElementById('member-status');
+        box.textContent = `Registrado en lista de archivo (prueba local): ${email}`;
+        box.classList.remove('hidden');
+      });
+
+      const closeSim = () => {
+        const modal = document.getElementById('sim-modal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      };
+      document.getElementById('close-sim-btn').addEventListener('click', closeSim);
+      document.getElementById('ok-sim-btn').addEventListener('click', closeSim);
+
+      document.getElementById('close-legal-btn').addEventListener('click', () => {
+        const modal = document.getElementById('legal-modal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeQuickView();
+          closeCartDrawer();
+          closeSim();
+          memberModal.classList.add('hidden');
+          memberModal.classList.remove('flex');
+          document.getElementById('legal-modal').classList.add('hidden');
+          document.getElementById('legal-modal').classList.remove('flex');
+        }
+      });
+
+      syncCartStorage();
+      renderGrid();
+      renderCart();
+    })();
   </script>
 </body>
 </html>
