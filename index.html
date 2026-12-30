@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tienda — Inicio</title>
+  <link rel="stylesheet" href="estilos.css" />
+</head>
+<body>
+  <header class="topbar">
+    <strong>NOIR // ARCHIVE</strong>
+    <nav class="nav">
+      <a class="active" href="index.html">Catálogo</a>
+      <a href="carrito.html">Carrito (<span data-cart-count>0</span>)</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div id="grid-catalogo" class="grid"></div>
+  </main>
+
+  <script src="tienda.js"></script>
+  <script>
+    const grid = document.getElementById("grid-catalogo");
+    grid.innerHTML = CATALOGO.map((p) => `
+      <article class="card">
+        <div class="flip-box" onclick="toggleFlip(this)">
+          <div class="flip-inner">
+            <div class="flip-face"><img src="${p.frente}" alt="${p.nombre} frente" /></div>
+            <div class="flip-face flip-back"><img src="${p.dorso}" alt="${p.nombre} dorso" /></div>
+          </div>
+        </div>
+        <div>
+          <div>${p.nombre}</div>
+          <small style="color:var(--muted)">${fmtEUR(p.precioEstimado)} (estimado)</small>
+        </div>
+        <a class="btn btn-ghost" href="producto.html?id=${encodeURIComponent(p.id)}">Ver prenda</a>
+      </article>
+    `).join("");
+  </script>
+</body>
+</html>
