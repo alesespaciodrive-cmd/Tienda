@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tienda — Producto</title>
+  <link rel="stylesheet" href="estilos.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a href="index.html" style="color:var(--text);text-decoration:none"><strong>NOIR // ARCHIVE</strong></a>
+    <nav class="nav">
+      <a href="index.html">Catálogo</a>
+      <a href="carrito.html">Carrito (<span data-cart-count>0</span>)</a>
+    </nav>
+  </header>
+
+  <main class="container" id="detalle"></main>
+
+  <script src="tienda.js"></script>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const prod = CATALOGO.find((p) => p.id === params.get("id")) || CATALOGO[0];
+    const cont = document.getElementById("detalle");
+
+    cont.innerHTML = `
+      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+        <div class="flip-box" onclick="toggleFlip(this)">
+          <div class="flip-inner">
+            <div class="flip-face"><img src="${prod.frente}" alt="${prod.nombre} frente" /></div>
+            <div class="flip-face flip-back"><img src="${prod.dorso}" alt="${prod.nombre} dorso" /></div>
+          </div>
+        </div>
+        <div>
+          <h1>${prod.nombre}</h1>
+          <p style="color:var(--muted)">${fmtEUR(prod.precioEstimado)} · Precio final validado en el checkout</p>
+          <div class="field">
+            <label for="talla">Talla</label>
+            <select id="talla">${prod.tallas.map((t) => `<option value="${t}">${t}</option>`).join("")}</select>
+          </div>
+          <button class="btn" id="btn-add">Añadir al carrito</button>
+          <p id="estado" style="color:var(--muted)"></p>
+        </div>
+      </div>
+    `;
+
+    document.getElementById("btn-add").addEventListener("click", () => {
+      const talla = document.getElementById("talla").value;
+      agregarAlCarrito(prod.id, talla, 1);
+      document.getElementById("estado").textContent = `Añadido (${talla}).`;
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tienda — Pago</title>
+  <link rel="stylesheet" href="estilos.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a href="index.html" style="color:var(--text);text-decoration:none"><strong>NOIR // ARCHIVE</strong></a>
+    <nav class="nav">
+      <a href="carrito.html">Carrito (<span data-cart-count>0</span>)</a>
+    </nav>
+  </header>
+
+  <main class="container" style="max-width:560px">
+    <h1>Finalizar pedido</h1>
+    <div class="notice">
+      Los datos de tarjeta o Bizum se introducen en la pantalla segura de la pasarela, nunca en esta página. El importe final y el envío se calculan en el servidor.
+    </div>
+
+    <form id="form-pago">
+      <div class="field">
+        <label for="email">Correo para confirmación</label>
+        <input id="email" type="email" required placeholder="cliente@ejemplo.com" />
+      </div>
+      <div class="field">
+        <label for="zona">Zona de envío (España)</label>
+        <select id="zona">
+          <option value="peninsula">Península</option>
+          <option value="baleares">Baleares</option>
+          <option value="canarias">Canarias</option>
+          <option value="ceuta_melilla">Ceuta / Melilla</option>
+        </select>
+      </div>
+      <button class="btn" type="submit" id="btn-pagar">Ir a pasarela segura</button>
+      <p id="msg" style="color:var(--muted)"></p>
+    </form>
+  </main>
+
+  <script src="tienda.js"></script>
+  <script>
+    document.getElementById("form-pago").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const items = leerCarrito();
+      if (!items.length) {
+        document.getElementById("msg").textContent = "Añade al menos una prenda.";
+        return;
+      }
+      const btn = document.getElementById("btn-pagar");
+      btn.disabled = true;
+      document.getElementById("msg").textContent = "Preparando sesión de pago...";
+
+      try {
+        const res = await fetch(ENDPOINT_CHECKOUT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            email: document.getElementById("email").value.trim(),
+            zonaEnvio: document.getElementById("zona").value,
+            items
+          })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.checkoutUrl) throw new Error(data.error || "Error al crear sesión");
+        window.location.href = data.checkoutUrl;
+      } catch (err) {
+        btn.disabled = false;
+        document.getElementById("msg").textContent = `No se pudo iniciar el pago: ${err.message}`;
+      }
+    });
+  </script>
+</body>
+</html>
